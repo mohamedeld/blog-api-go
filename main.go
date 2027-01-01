@@ -41,7 +41,7 @@ func run() error {
 	mux := http.NewServeMux()
 
 	mux.HandleFunc("GET /health", HealthHandler(db))
-
+	mux.HandleFunc("POST /api/auth/register",registerHandler(db))
 	mux.HandleFunc("POST /api/preview", previewHandler)
 
 	server := &http.Server{
